@@ -1,0 +1,45 @@
+name: Build CyberLens Pro VST3 (Windows x64)
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-2022
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure CMake (VS 2022 x64)
+        run: cmake -B build -G "Visual Studio 17 2022" -A x64 -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build CyberLens Pro VST3
+        run: cmake --build build --config Release --target CyberLensPro_VST3 --parallel
+
+      - name: Verify and Package VST3
+        shell: pwsh
+        run: |
+          $vst3Path = "build/CyberLensPro_artefacts/Release/VST3/CyberLens Pro.vst3"
+          if (-not (Test-Path $vst3Path)) {
+            Write-Error "ERROR: No se encontro el archivo compilado en $vst3Path"
+            if (Test-Path "build/CyberLensPro_artefacts") {
+              Get-ChildItem -Recurse build/CyberLensPro_artefacts | Format-Table FullName
+            }
+            exit 1
+          }
+          New-Item -ItemType Directory -Force -Path "release_package" | Out-Null
+          Copy-Item -Recurse -Force $vst3Path "release_package/"
+          if (Test-Path "Presets") { Copy-Item -Recurse -Force "Presets" "release_package/" }
+          if (Test-Path "LEEME.md") { Copy-Item -Force "LEEME.md" "release_package/" }
+          Write-Host "Empaquetado completado con exito:"
+          Get-ChildItem -Recurse release_package | Format-Table FullName
+
+      - name: Upload CyberLens Pro VST3 Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CyberLensPro-VST3-Windows-x64
+          path: release_package/
+          if-no-files-found: error
