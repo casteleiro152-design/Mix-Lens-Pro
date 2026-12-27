@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CYBERLENS_PRO_STATE>
+  <PARAM id="amount" value="65.0"/>
+  <PARAM id="sensitivity" value="65.0"/>
+  <PARAM id="attack" value="8.0"/>
+  <PARAM id="release" value="95.0"/>
+  <PARAM id="output" value="0.0"/>
+  <PARAM id="role" value="2"/>
+  <PARAM id="mode" value="0"/>
+  <PARAM id="delta" value="0"/>
+  <PARAM id="bypass" value="0"/>
+</CYBERLENS_PRO_STATE>

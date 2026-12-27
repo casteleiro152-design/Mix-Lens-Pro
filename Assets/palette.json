@@ -1,0 +1,12 @@
+{
+  "theme": "CyberLens Pro 1980s Neon",
+  "colors": {
+    "bgDark": "#0A0B14",
+    "panelDark": "#131526",
+    "panelBorder": "#3E456B",
+    "neonPurple": "#9D34FF",
+    "electricBlue": "#0088FF",
+    "cyberCyan": "#00E5FF",
+    "deltaMagenta": "#FF2A85"
+  }
+}
